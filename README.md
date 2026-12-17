@@ -14,15 +14,21 @@
 
 ```
 interview-prep/
-├─ java/          Java 실험 코드 (주차, 일차별 패키지)
-├─ sql/           DB 실습 SQL (주차, 일차별 파일)
-├─ coding-test/   프로그래머스 풀이 (주차별 폴더)
-└─ ai-review/     RAG, Agent 다시 구현 (Spring Boot 프로젝트)
+├─ README.md
+├─ .gitignore
+├─ java-study/                 Gradle 프로젝트
+│   └─ src/main/java/
+│       ├─ lab/week1/day1/     Java 실험
+│       └─ codingtest/week1/   프로그래머스 풀이
+├─ sql/week1/day1.sql          DB 실습 SQL
+└─ ai-review/                  RAG, Agent 다시 구현 (Spring Boot 프로젝트)
 ```
 
-- `java/week1/day1/CollectionLab.java`
-- `sql/week1/day1.sql`
-- `coding-test/week1/문제이름.java`
+- Java 실험: `java-study/src/main/java/lab/week1/day1/CollectionLab.java`
+- 코딩테스트: `java-study/src/main/java/codingtest/week1/Phoneketmon.java`
+  - 파일 이름은 영어로 쓰고, 문제 이름과 접근 방식은 파일 맨 위 주석에 적습니다
+- DB 실습: `sql/week1/day1.sql`
+- ai-review: 1주차 5일차(RAG 처음 다시 구현하는 날)에 Spring Initializr로 생성합니다
 
 CS는 코드보다 개념 정리가 중심이라 노션에 정리합니다.
 
@@ -42,17 +48,33 @@ CS는 코드보다 개념 정리가 중심이라 노션에 정리합니다.
 
 ## 실행 환경
 
-- JDK 17 이상
+- JDK 21
+- Gradle (Groovy DSL)
+- IntelliJ IDEA
 - MySQL: Docker 컨테이너, 실습용 데이터베이스는 `study`
 - ai-review: Spring Boot, Spring AI
 
-## 규칙
+## 커밋 규칙
 
-- 하루 공부를 마치면 한 번 커밋합니다
-  - 커밋 메시지: `1주차 1일차: 컬렉션 실험, 인덱스 실습`
+하루 공부를 마치면 한 번 커밋합니다. 메시지는 `접두사(범위): 내용` 형식으로 씁니다.
+
+| 접두사 | 쓰는 때 | 예시 |
+| --- | --- | --- |
+| `chore` | 초기 설정, 빌드 설정, .gitignore | `chore: 프로젝트 초기 설정` |
+| `docs` | README, 문서 수정 | `docs: README 폴더 구조 수정` |
+| `study` | 그날 실험 코드와 SQL | `study(1주차 1일차): 컬렉션 실험, 인덱스 실습` |
+| `solve` | 코딩테스트 풀이 | `solve(해시): 폰켓몬` |
+| `fix` | 잘못 짠 코드 수정 | `fix(1주차 1일차): 실험 2 출력 순서 수정` |
+| `refactor` | 같은 문제를 더 나은 방법으로 다시 풀기 | `refactor(해시): 완주하지 못한 선수 개선` |
+
+- 범위는 공부면 `N주차 N일차`, 코딩테스트면 유형으로 씁니다
 - 실험 코드에는 실행 결과를 주석으로 남깁니다
-- 코딩테스트 풀이 파일 맨 위 주석에 접근 방식을 한두 줄 적습니다
 - API 키는 커밋하지 않습니다. 환경 변수로 넣고, 로컬 설정 파일은 `.gitignore`에 넣습니다
+
+## .gitignore
+
+- 루트 `.gitignore`: IDE 설정(`.idea/`), Mac 파일(`.DS_Store`), API 키가 든 로컬 설정 파일만 제외합니다
+- `java-study/.gitignore`, `ai-review/.gitignore`: 각 프로젝트의 빌드 파일(`build/`, `.gradle` 등)을 제외합니다. 프로젝트를 만들 때 자동으로 생깁니다
 
 ## 참고 자료
 
